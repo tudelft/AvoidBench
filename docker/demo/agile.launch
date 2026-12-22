@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Headless equivalent of avoid_manage/launch/pilot/rotors_gazebo.launch (Unity is started by
+     run_demo.sh) plus the planner node of agile_autonomy/launch/simulation.launch, without RViz
+     and without the global planner (perform_global_planning is false in the authors' file). -->
+<launch>
+  <include file="$(find avoid_manage)/launch/pilot/rotors_gazebo.launch">
+    <arg name="use_unity_editor" value="true"/>
+  </include>
+  <group ns="hummingbird">
+    <node pkg="agile_autonomy" type="agile_autonomy_ab" name="agile_autonomy_ab" output="screen">
+      <rosparam file="$(find agile_autonomy)/parameters/default.yaml"/>
+      <rosparam file="$(find agile_autonomy)/parameters/flightmare.yaml"/>
+      <rosparam file="$(find agile_autonomy)/parameters/mpc_params.yaml"/>
+      <rosparam file="$(find state_predictor)/parameters/hummingbird.yaml"/>
+      <param name="data_dir" value="$(find agile_autonomy)/../data"/>
+      <remap from="completed_global_plan" to="/test_primitive/completed_planning"/>
+    </node>
+  </group>
+</launch>
